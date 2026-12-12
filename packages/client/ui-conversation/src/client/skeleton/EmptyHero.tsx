@@ -78,7 +78,7 @@ export interface HeroShellProps {
   t: HeroTranslate
   /** Authorized renderer for the hero brand-mark and headline slots. */
   renderSlot: ConversationContentProps['renderSlot']
-  /** Text shown instead of the default headline and preview badge. */
+  /** Text shown instead of the default headline. */
   headline?: string | undefined
   /**
    * True for the standalone, non-embedded home, whose default headline text passes through the headline slot while
@@ -176,10 +176,7 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
               fallback: <HeroFish hovering={hovering} />,
             })}
           </span>
-          <span className={css.titleGroup}>
-            {title}
-            {headline === undefined && <span className={css.previewBadge}>{t('hero.preview')}</span>}
-          </span>
+          {title}
         </div>
         <div className={css.body}>
           {/* The composer remains mounted outside this component. */}
