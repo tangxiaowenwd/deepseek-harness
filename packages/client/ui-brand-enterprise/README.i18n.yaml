@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-brand-enterprise/README.md
 /:
-  en: 8b8e15526cf2ec51
-  zh: e36d53d7d4c6c30b
+  en: 870ce1a10bf88cd9
+  zh: 2bbf3c8984bc73de
 /deepseek-ai-dsh-client-ui-brand-enterprise:
   en: a9e97eb6360fc95f
   zh: 7b5b404cccff7781
 /deepseek-ai-dsh-client-ui-brand-enterprise/summary:
-  en: 3f4b388c6e44bb71
-  zh: 0e8d57672e50669e
+  en: 9c30c465ab84c54f
+  zh: 36135e046ea9373c
 /deepseek-ai-dsh-client-ui-brand-enterprise/table-of-contents:
   en: d152484eb41ac6b4
   zh: 9aa34fb1dc95d8cf
 /deepseek-ai-dsh-client-ui-brand-enterprise/use-this-package:
-  en: c88d91404cc2066e
-  zh: 14a17596f39241c5
+  en: 3dcb032ca9eabc05
+  zh: a6e7fee51b4d4551
 /deepseek-ai-dsh-client-ui-brand-enterprise/use-this-package/branding-the-package:
-  en: 9fe7f2232b06e019
-  zh: 72f939d54a79be7d
+  en: 7df5cafd9f401e96
+  zh: f42d9ec5d2ea3ab8
 /deepseek-ai-dsh-client-ui-brand-enterprise/use-this-package/replacing-the-brand:
   en: 6ab1612447f41ae6
   zh: 492044816c760b57
@@ -36,8 +36,8 @@
   en: ca75c51c89c2c9b0
   zh: 6e1c9a8fdde89577
 /deepseek-ai-dsh-client-ui-brand-enterprise/known-limitations-and-deferred-work:
-  en: 8ab171aba395c1b5
-  zh: 994b5bb7fcfdb43e
+  en: cdbbdb0d25ad0567
+  zh: 9c61eb266b403c5d
 /deepseek-ai-dsh-client-ui-brand-enterprise/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 6c5f9788c6536776

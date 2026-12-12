@@ -72,9 +72,12 @@ describe('enterprise browser-brand plugin', () => {
     for (const hole of BRAND_HOLES) expect(after.slots.entries(hole)).toHaveLength(1)
   })
 
-  it('renders the enterprise name and both requested mark sizes', () => {
+  it('renders the neutral brand name and both requested mark sizes', () => {
+    // The desensitized identity is pinned here so a name change cannot drift
+    // from the localized copy and snapshots unnoticed.
+    expect(BRAND_DISPLAY_NAME).toBe('Workspace')
     const name = render(<EnterpriseBrandName />)
-    expect(name.container.textContent).toBe(BRAND_DISPLAY_NAME)
+    expect(name.container.textContent).toBe('Workspace')
     name.unmount()
 
     const mark = render(<EnterpriseBrandMark size={34} />)

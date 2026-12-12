@@ -1,5 +1,5 @@
 ---
-description: "占据官方品牌插槽的企业侧栏与首屏品牌展示。"
+description: "占据官方品牌插槽的中性侧栏与首屏品牌展示。"
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-本包为侧栏品牌位与空白首屏的标志位提供企业身份。它是 `ui-brand-official` 的脱敏对应物：部署方从组合中去掉那个包，改为加载本包；本包占据相同的 slot，渲染自有图形。本包不渲染任何官方 DeepSeek 图形——尤其是点击触发的首屏鲸鱼帧层保持无占位者，首页因此保持干净。
+本包为侧栏品牌位与空白首屏的标志位提供中性通用身份。它是 `ui-brand-official` 的脱敏对应物：部署方从组合中去掉那个包，改为加载本包；本包占据相同的 slot，渲染自有图形。本包不渲染任何官方 DeepSeek 图形——尤其是点击触发的首屏鲸鱼帧层保持无占位者，首页因此保持干净。
 
 ## 目录
 
@@ -25,11 +25,11 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-用本包替换 `ui-brand-official`。从 bundle 的插件列表移除官方条目，加入本条目；两者占据相同品牌 slot，绝不能同时加载。本包没有构建 profile 门控：一旦进入组合，企业品牌始终渲染。
+用本包替换 `ui-brand-official`。从 bundle 的插件列表移除官方条目，加入本条目；两者占据相同品牌 slot，绝不能同时加载。本包没有构建 profile 门控：一旦进入组合，中性品牌始终渲染。
 
 ### 配置品牌
 
-品牌名与 logo 集中放置，部署方可在不改动 slot 接线的情况下换品牌。修改 `src/client/brand-identity.ts` 中的 `BRAND_DISPLAY_NAME`，并替换 `src/client/Brand.tsx` 中 `EnterpriseBrandMark` 的占位 SVG。侧栏名称位继承外壳的字体度量，只提供文字内容；标志位从宿主表面接收请求的方形边长。
+随包提供的是中性通用品牌：名称为 `Workspace`，标志为抽象的双层方框图形。两者集中放置，部署方可在不改动 slot 接线的情况下换品牌。修改 `src/client/brand-identity.ts` 中的 `BRAND_DISPLAY_NAME`，并编辑 `src/client/Brand.tsx` 中 `EnterpriseBrandMark` 的 SVG。侧栏名称位继承外壳的字体度量，只提供文字内容；标志位从宿主表面接收请求的方形边长。
 
 ### 替换品牌
 
@@ -72,8 +72,7 @@ kind: "package-reference"
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **占位图形** —— 随包的标志与名称是中性占位；部署方在发布前必须提供真实品牌名与 logo。
-- **单一占位者集合** —— 其他展示形式应放在另一个占据相同 slot 的 Cordis 包中。
+- **单一占位者集合** —— 其他展示形式应放在另一个占据相同 slot 的 Cordis 包中；随包的中性身份不可在运行时配置。
 
 <a id="dev-note"></a>
 ### 开发备注

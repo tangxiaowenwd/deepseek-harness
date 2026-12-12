@@ -1,5 +1,5 @@
 ---
-description: "Enterprise sidebar and blank-home brand artwork occupying the official brand slots."
+description: "Neutral sidebar and blank-home brand artwork occupying the official brand slots."
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-This package supplies an enterprise identity for the sidebar brand seats and the blank-home hero mark. It is the desensitization counterpart of `ui-brand-official`: a deployment leaves that package out of its composition and loads this one instead, which occupies the same slots with its own artwork. No official DeepSeek artwork is rendered by this package — notably the click-triggered home whale frame is left unoccupied, so the home stays clear.
+This package supplies a neutral, generic identity for the sidebar brand seats and the blank-home hero mark. It is the desensitization counterpart of `ui-brand-official`: a deployment leaves that package out of its composition and loads this one instead, which occupies the same slots with its own artwork. No official DeepSeek artwork is rendered by this package — notably the click-triggered home whale frame is left unoccupied, so the home stays clear.
 
 ## Table of Contents
 
@@ -25,11 +25,11 @@ This package supplies an enterprise identity for the sidebar brand seats and the
 <a id="use-this-package"></a>
 ## Use this package
 
-Compose this package in place of `ui-brand-official`. Remove the official row from the bundle's plugin list and add this one; both occupy the same brand slots, so the two must never load together. The package has no build-profile gate: once composed, the enterprise brand always renders.
+Compose this package in place of `ui-brand-official`. Remove the official row from the bundle's plugin list and add this one; both occupy the same brand slots, so the two must never load together. The package has no build-profile gate: once composed, the neutral brand always renders.
 
 ### Branding the package
 
-The brand name and logo are centralized so a deployment can rebrand without touching the slot wiring. Set `BRAND_DISPLAY_NAME` in `src/client/brand-identity.ts` and replace the placeholder SVG in `EnterpriseBrandMark` in `src/client/Brand.tsx`. The sidebar name seat inherits the shell's font metrics and takes only the wordmark content; the mark seats receive the requested square edge from their host surface.
+The shipped identity is a neutral, generic brand: the name is `Workspace` and the mark is an abstract nested-frame glyph. Both are centralized so a deployment can rebrand without touching the slot wiring. Set `BRAND_DISPLAY_NAME` in `src/client/brand-identity.ts` and edit the SVG in `EnterpriseBrandMark` in `src/client/Brand.tsx`. The sidebar name seat inherits the shell's font metrics and takes only the wordmark content; the mark seats receive the requested square edge from their host surface.
 
 ### Replacing the brand
 
@@ -72,8 +72,7 @@ None; this package neither assembles nor sends a provider request.
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Placeholder artwork** — the shipped mark and name are neutral stand-ins; a deployment must supply its real brand name and logo before release.
-- **One occupant set** — alternative presentation belongs in another Cordis package occupying the same slots.
+- **One occupant set** — alternative presentation belongs in another Cordis package occupying the same slots; the shipped neutral identity is not configured at runtime.
 
 <a id="dev-note"></a>
 ### Dev Note
