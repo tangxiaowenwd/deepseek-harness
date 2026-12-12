@@ -142,7 +142,7 @@ it('accepts pasted images into the composer rail in order and removes them', asy
 })
 
 it('accepts a whole-page drop under the limits-labeled overlay and refuses an over-limit batch at intake', async () => {
-  // The first-run Preview Notice is a modal dialog; while one is open, files dragged over the page are not
+  // The first-run Version Notice is a modal dialog; while one is open, files dragged over the page are not
   // offered to the composer behind it. This case is about the composer's intake, so the notice starts acknowledged.
   const remote = mountAssembledApp({ remote: { welcomeAcknowledged: true } })
   const textarea = await createAssembledSessionComposer(remote)

@@ -1,0 +1,12 @@
+/* Occupant-internal styling only. The sidebar shell owns the brand row's
+   baseline, spacing, and font metrics; the hero shell owns the mark's slot
+   position. These rules cover only what the occupants render themselves. */
+
+.mark {
+  display: block;
+  color: var(--dsw-alias-interactive-bg-hover);
+}
+
+.name {
+  white-space: nowrap;
+}
