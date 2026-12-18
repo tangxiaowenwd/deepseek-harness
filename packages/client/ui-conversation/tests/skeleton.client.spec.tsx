@@ -462,11 +462,12 @@ describe('Hero chrome', () => {
     expect(view.queryByText('Into the Unknown')).toBeNull()
   })
 
-  it('keeps the preview badge beside what a headline layer renders in place of the default headline', () => {
+  it('renders what a headline layer puts in place of the default headline', () => {
     const renderSlot = (key: string) => key === 'conversation.hero.headline' ? <span>Good morning</span> : null
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={renderSlot as never} standalone />)
     expect(view.queryByText('Into the Unknown')).toBeNull()
-    expect(view.getByText('Preview').parentElement).toBe(view.getByText('Good morning').parentElement)
+    expect(view.getByText('Good morning')).toBeTruthy()
+    expect(view.queryByText('Preview')).toBeNull()
   })
 
   it('keeps an owner headline out of the headline slot', () => {
@@ -742,11 +743,11 @@ describe('ConversationRoot resident composer', () => {
     expect(scroll?.parentElement).toBe(b.view.getByTestId('hero-frame'))
   })
 
-  it('passes the main home headline text to headline layers and keeps the preview badge beside them', () => {
+  it('passes the main home headline text to headline layers', () => {
     const b = mount(sessionSnapshotOf({ blank: true }))
     const headline = b.view.getByTestId('hero-headline')
     expect(headline.textContent).toBe('探索未至之境')
-    expect(b.view.getByText('预览版').parentElement).toBe(headline.parentElement)
+    expect(b.view.queryByText('预览版')).toBeNull()
   })
 
   it('keeps an embedded home headline out of the headline slot', () => {
